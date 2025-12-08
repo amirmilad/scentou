@@ -9,12 +9,13 @@ export const getPerfumeRecommendation = async (
   try {
     const apiKey = process.env.API_KEY;
 
-    if (!apiKey) {
+    // Strict check for API key
+    if (!apiKey || apiKey.trim() === '') {
       console.error("Gemini API Error: process.env.API_KEY is missing or empty.");
-      console.warn("If you are on Vercel, ensure the Environment Variable 'API_KEY' is set in your Project Settings.");
+      console.warn("Deployment Hint: Go to Vercel Project Settings > Environment Variables and add 'API_KEY'.");
       return language === 'ar' 
-        ? "عذراً، خدمة التوصيات غير متاحة حالياً بسبب إعدادات النظام." 
-        : "Sorry, the recommendation service is currently unavailable due to system configuration.";
+        ? "عذراً، مفتاح الربط مع الخدمة غير موجود (API Key Missing). يرجى التحقق من إعدادات النظام." 
+        : "System Alert: API Key is missing. Please configure it in your deployment settings.";
     }
 
     // Initialize the client
@@ -37,14 +38,22 @@ export const getPerfumeRecommendation = async (
       contents: prompt,
     });
 
-    return response.text || (language === 'ar' ? "عذراً، لا يمكنني تقديم توصية الآن." : "Sorry, I cannot provide a recommendation right now.");
+    return response.text || (language === 'ar' ? "عذراً، لم أتمكن من تكوين إجابة دقيقة حالياً." : "Sorry, I couldn't formulate a recommendation at this moment.");
+    
   } catch (error: any) {
-    console.error("Gemini API Connection Error:", error);
-    if (error.message?.includes('403') || error.message?.includes('401')) {
-        console.warn("Check your API Key restrictions in Google AI Studio.");
+    console.error("Gemini API Request Failed:", error);
+
+    // Provide helpful hints in the console based on error types
+    if (error.status === 403 || (error.message && error.message.includes('API key'))) {
+       console.error("HINT: Your API Key might be invalid or has restrictions.");
+       return language === 'ar'
+         ? "عذراً، هناك مشكلة في صلاحيات مفتاح API. يرجى المراجعة."
+         : "Authentication Error: Please check your API Key configuration.";
     }
+    
+    // Generic fallback
     return language === 'ar' 
-      ? "حدث خطأ أثناء الاتصال بالخبير الذكي. يرجى المحاولة لاحقاً." 
-      : "An error occurred while consulting the AI expert. Please try again later.";
+      ? "حدث خطأ غير متوقع أثناء الاتصال بالخبير الذكي. يرجى المحاولة لاحقاً." 
+      : "An unexpected error occurred while consulting the AI expert. Please try again later.";
   }
 };
