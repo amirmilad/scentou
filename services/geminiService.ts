@@ -9,13 +9,16 @@ export const getPerfumeRecommendation = async (
   try {
     const apiKey = process.env.API_KEY;
 
-    // Strict check for API key
+    // Check for API key presence
     if (!apiKey || apiKey.trim() === '') {
-      console.error("Gemini API Error: process.env.API_KEY is missing or empty.");
-      console.warn("Deployment Hint: Go to Vercel Project Settings > Environment Variables and add 'API_KEY'.");
+      // Log for the developer
+      console.error("CRITICAL ERROR: process.env.API_KEY is missing.");
+      console.warn("To fix this on Vercel: Go to Settings > Environment Variables > Add 'API_KEY'. Redeploy is required.");
+      
+      // Return a polite 'busy' message to the user instead of a system error
       return language === 'ar' 
-        ? "عذراً، مفتاح الربط مع الخدمة غير موجود (API Key Missing). يرجى التحقق من إعدادات النظام." 
-        : "System Alert: API Key is missing. Please configure it in your deployment settings.";
+        ? "خبير العطور مشغول حالياً مع عملاء آخرين. يرجى المحاولة مرة أخرى لاحقاً." 
+        : "The Sommelier is currently attending to other guests. Please try again in a few moments.";
     }
 
     // Initialize the client
@@ -43,17 +46,13 @@ export const getPerfumeRecommendation = async (
   } catch (error: any) {
     console.error("Gemini API Request Failed:", error);
 
-    // Provide helpful hints in the console based on error types
     if (error.status === 403 || (error.message && error.message.includes('API key'))) {
        console.error("HINT: Your API Key might be invalid or has restrictions.");
-       return language === 'ar'
-         ? "عذراً، هناك مشكلة في صلاحيات مفتاح API. يرجى المراجعة."
-         : "Authentication Error: Please check your API Key configuration.";
     }
     
-    // Generic fallback
+    // Graceful fallback for connection errors
     return language === 'ar' 
-      ? "حدث خطأ غير متوقع أثناء الاتصال بالخبير الذكي. يرجى المحاولة لاحقاً." 
-      : "An unexpected error occurred while consulting the AI expert. Please try again later.";
+      ? "الخبير الذكي غير متاح مؤقتاً. يرجى التحقق من اتصالك." 
+      : "The AI Sommelier is temporarily unavailable. Please check your connection.";
   }
 };
