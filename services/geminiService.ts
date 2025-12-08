@@ -1,13 +1,14 @@
 import { GoogleGenAI } from "@google/genai";
 import { Language } from "../types";
 
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
-
 export const getPerfumeRecommendation = async (
   query: string,
   language: Language
 ): Promise<string> => {
   try {
+    // Initialize the client inside the function to prevent app crash on load if process.env is missing
+    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY || '' });
+    
     const langInstruction = language === 'ar' ? "Reply in Arabic." : "Reply in English.";
     
     const prompt = `

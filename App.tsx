@@ -73,7 +73,7 @@ const App: React.FC = () => {
         {/* Background Image with Overlay */}
         <div className="absolute inset-0 z-0">
           <img
-            src="https://images.unsplash.com/photo-1557827983-012eb6ea8dc1?q=80&w=2076&auto=format&fit=crop"
+            src="https://images.unsplash.com/photo-1512163143273-bde0e3cc540f?q=80&w=2000&auto=format&fit=crop"
             alt="Luxury Perfume"
             className="w-full h-full object-cover"
           />

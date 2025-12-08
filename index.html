@@ -9,6 +9,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
     <script>
+      // Polyfill for process.env to prevent ReferenceError in browser environments like Vercel
+      window.process = window.process || { env: { API_KEY: '' } };
+    </script>
+    <script>
       tailwind.config = {
         darkMode: 'class',
         theme: {
