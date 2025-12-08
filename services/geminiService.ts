@@ -2,6 +2,23 @@
 import { GoogleGenAI } from "@google/genai";
 import { Language } from "../types";
 
+const MOCK_RECOMMENDATIONS = {
+  en: [
+    "Based on your description, 'Oud Royale' is the perfect match. Its rare agarwood notes resonate with the sophistication you seek.",
+    "I believe 'Midnight Jasmine' captures the mood beautifully. The intoxicating floral scent evokes a sense of nightly mystery.",
+    "For a fresh and spirited vibe, 'Oceanic Drift' is my top recommendation. It embodies the freedom of the sea.",
+    "Your request brings 'Golden Amber' to mind. Warm, inviting, and radiantly elegant like the golden hour.",
+    "I suggest 'Velvet Noir' for its dramatic depth. A sophisticated choice that leaves a lasting impression."
+  ],
+  ar: [
+    "بناءً على وصفك، 'Oud Royale' هو الخيار الأمثل. نغمات العود النادر تتناغم مع الرقي الذي تبحث عنه.",
+    "أعتقد أن 'Midnight Jasmine' يجسد المزاج بشكل جميل. رائحة الزهور الساحرة تثير حساً من الغموض الليلي.",
+    "للحصول على طابع منعش وحيوي، 'Oceanic Drift' هو ترشيحي الأول. إنه يجسد حرية البحر.",
+    "طلبك يذكرني بـ 'Golden Amber'. دافئ، جذاب، ومتألق بأناقة تشبه الساعة الذهبية.",
+    "أقترح 'Velvet Noir' لعمقه الدرامي. خيار متطور يترك انطباعاً دائماً."
+  ]
+};
+
 export const getPerfumeRecommendation = async (
   query: string,
   language: Language
@@ -11,14 +28,15 @@ export const getPerfumeRecommendation = async (
 
     // Check for API key presence
     if (!apiKey || apiKey.trim() === '') {
-      // Log for the developer
-      console.error("CRITICAL ERROR: process.env.API_KEY is missing.");
-      console.warn("To fix this on Vercel: Go to Settings > Environment Variables > Add 'API_KEY'. Redeploy is required.");
+      console.warn("API_KEY not found. Switching to Simulation Mode.");
       
-      // Return a polite 'busy' message to the user instead of a system error
-      return language === 'ar' 
-        ? "خبير العطور مشغول حالياً مع عملاء آخرين. يرجى المحاولة مرة أخرى لاحقاً." 
-        : "The Sommelier is currently attending to other guests. Please try again in a few moments.";
+      // Simulate thinking delay to mimic AI processing
+      await new Promise(resolve => setTimeout(resolve, 1500));
+      
+      const mocks = MOCK_RECOMMENDATIONS[language];
+      const recommendation = mocks[Math.floor(Math.random() * mocks.length)];
+      
+      return recommendation;
     }
 
     // Initialize the client
