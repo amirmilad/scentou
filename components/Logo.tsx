@@ -6,29 +6,34 @@ interface LogoProps {
 
 export const Logo: React.FC<LogoProps> = ({ className = "h-10 w-auto" }) => {
   return (
-    <div className={`flex items-center gap-2 ${className}`}>
+    <div className={`flex items-center gap-3 ${className}`}>
+      {/* Geometric Lotus Logo - Refined to match the brand image */}
       <svg
-        viewBox="0 0 100 100"
+        viewBox="0 0 100 90"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         className="h-full w-auto text-gold-500"
+        stroke="currentColor"
+        strokeWidth="7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       >
-        {/* Abstract Perfume Bottle Shape */}
-        <path d="M30 40 L30 90 Q30 95 35 95 L65 95 Q70 95 70 90 L70 40 Z" stroke="currentColor" strokeWidth="3" />
-        <path d="M35 40 L35 30 Q35 25 40 25 L60 25 Q65 25 65 30 L65 40" stroke="currentColor" strokeWidth="3" />
-        <rect x="42" y="15" width="16" height="10" rx="2" fill="currentColor" />
-        {/* Luxury flourish */}
-        <path d="M50 55 Q30 55 35 75" stroke="currentColor" strokeWidth="1" strokeOpacity="0.5" />
-        <path d="M50 55 Q70 55 65 75" stroke="currentColor" strokeWidth="1" strokeOpacity="0.5" />
+        {/* Central Diamond */}
+        <path d="M50 10 L75 35 L50 60 L25 35 Z" />
+        
+        {/* Left Leaf/Wing */}
+        <path d="M25 35 C10 35 5 60 25 75 C35 82 50 85 50 85" />
+        
+        {/* Right Leaf/Wing */}
+        <path d="M75 35 C90 35 95 60 75 75 C65 82 50 85 50 85" />
+        
+        {/* Vertical Stem connecting diamond to base */}
+        <path d="M50 60 L50 85" />
       </svg>
-      <div className="flex flex-col">
-        <span className="font-serif text-2xl tracking-widest font-bold text-gray-900 dark:text-white leading-none">
-          SCENTO<span className="text-gold-500">U</span>
-        </span>
-        <span className="text-[0.6rem] uppercase tracking-[0.3em] text-gray-500 dark:text-gray-400 text-center">
-          Parfumerie
-        </span>
-      </div>
+      
+      <span className="font-sans text-2xl font-bold text-gold-500 tracking-[0.15em] leading-none uppercase">
+        SCENTOU
+      </span>
     </div>
   );
 };
