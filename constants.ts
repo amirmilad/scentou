@@ -31,8 +31,8 @@ export const MOCK_PERFUMES: Perfume[] = [
     name: 'Oceanic Drift',
     brand: 'Azure',
     price: 180,
-    // New Blue bottle image
-    image: 'https://images.unsplash.com/photo-1594035910387-fea4779426e9?q=80&w=800&auto=format&fit=crop',
+    // Fresh Blue/Aqua bottle - High quality
+    image: 'https://images.unsplash.com/photo-1523293188086-b431e96000ec?q=80&w=800&auto=format&fit=crop',
     notes: ['Sea Salt', 'Sage', 'Driftwood'],
     descriptionEn: 'Fresh, spirited, and completely free. The essence of the sea.',
     descriptionAr: 'منعش، مفعم بالحيوية، وحر تماماً. جوهر البحر.',
