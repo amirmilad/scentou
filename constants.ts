@@ -31,8 +31,8 @@ export const MOCK_PERFUMES: Perfume[] = [
     name: 'Oceanic Drift',
     brand: 'Azure',
     price: 180,
-    // New Blue bottle image
-    image: 'https://images.unsplash.com/photo-1519241047957-be31d7379a5d?q=80&w=800&auto=format&fit=crop',
+    // Blue/Fresh aquatic bottle
+    image: 'https://images.unsplash.com/photo-1595425970339-274a45636e8e?q=80&w=800&auto=format&fit=crop',
     notes: ['Sea Salt', 'Sage', 'Driftwood'],
     descriptionEn: 'Fresh, spirited, and completely free. The essence of the sea.',
     descriptionAr: 'منعش، مفعم بالحيوية، وحر تماماً. جوهر البحر.',
@@ -43,8 +43,8 @@ export const MOCK_PERFUMES: Perfume[] = [
     name: 'Golden Amber',
     brand: 'Solaire',
     price: 290,
-    // Golden amber bottle
-    image: 'https://images.unsplash.com/photo-1590736969955-71cc94801759?q=80&w=800&auto=format&fit=crop',
+    // Golden luxurious bottle
+    image: 'https://images.unsplash.com/photo-1557170334-a9632e77c6e4?q=80&w=800&auto=format&fit=crop',
     notes: ['Amber', 'Bergamot', 'Musk'],
     descriptionEn: 'Warm and inviting, like the golden hour sun.',
     descriptionAr: 'دافئ وجذاب، مثل شمس الساعة الذهبية.',
