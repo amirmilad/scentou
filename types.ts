@@ -1,3 +1,4 @@
+
 export type Language = 'en' | 'ar';
 
 export interface Perfume {
@@ -10,6 +11,14 @@ export interface Perfume {
   descriptionEn: string;
   descriptionAr: string;
   category: 'Men' | 'Women' | 'Unisex';
+}
+
+export interface Review {
+  id: string;
+  name: string;
+  commentEn: string;
+  commentAr: string;
+  rating: number;
 }
 
 export interface Translation {
@@ -28,6 +37,10 @@ export interface Translation {
   priceTag: string;
   notesLabel: string;
   loading: string;
+  navReviews: string;
+  reviewsTitle: string;
+  reviewsSubtitle: string;
+  joinCommunityBtn: string;
 }
 
 export const TRANSLATIONS: Record<Language, Translation> = {
@@ -46,7 +59,11 @@ export const TRANSLATIONS: Record<Language, Translation> = {
     languageName: "العربية",
     priceTag: "USD",
     notesLabel: "Notes",
-    loading: "Consulting the experts..."
+    loading: "Consulting the experts...",
+    navReviews: "Customer Reviews",
+    reviewsTitle: "Voices of Luxury",
+    reviewsSubtitle: "Join our exclusive community of fragrance enthusiasts.",
+    joinCommunityBtn: "See More Reviews on Facebook"
   },
   ar: {
     heroTitle: "جوهر الأناقة",
@@ -63,6 +80,10 @@ export const TRANSLATIONS: Record<Language, Translation> = {
     languageName: "English",
     priceTag: "دولار",
     notesLabel: "المكونات",
-    loading: "جاري استشارة الخبراء..."
+    loading: "جاري استشارة الخبراء...",
+    navReviews: "آراء العملاء",
+    reviewsTitle: "أصوات عملائنا",
+    reviewsSubtitle: "انضم إلى مجتمعنا الحصري لعشاق العطور الفاخرة.",
+    joinCommunityBtn: "شاهد المزيد من الآراء على فيسبوك"
   }
 };

@@ -1,6 +1,5 @@
 import React from 'react';
 import { Perfume, Language, TRANSLATIONS } from '../types';
-import { ShoppingBag } from 'lucide-react';
 
 interface PerfumeCardProps {
   perfume: Perfume;
@@ -36,22 +35,12 @@ export const PerfumeCard: React.FC<PerfumeCardProps> = ({ perfume, language }) =
         </p>
         
         {/* Notes */}
-        <div className="mb-6 flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2">
           {perfume.notes.map((note, index) => (
             <span key={index} className="text-[10px] uppercase tracking-wide border border-gray-300 dark:border-gray-700 px-2 py-1 rounded-full text-gray-500 dark:text-gray-400">
               {note}
             </span>
           ))}
-        </div>
-
-        {/* Footer */}
-        <div className="flex items-center justify-between border-t border-gray-100 dark:border-gray-700 pt-4">
-          <span className="font-sans text-lg font-bold text-gray-900 dark:text-white">
-            {perfume.price} <span className="text-sm font-normal text-gray-500">{t.priceTag}</span>
-          </span>
-          <button className="flex items-center justify-center rounded-full bg-gray-900 dark:bg-gold-500 p-2 text-white dark:text-deep-900 transition-transform hover:scale-110 active:scale-95">
-            <ShoppingBag size={18} />
-          </button>
         </div>
       </div>
     </div>

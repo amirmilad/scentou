@@ -1,7 +1,9 @@
+
 import React, { useState, useEffect } from 'react';
 import { Logo } from './components/Logo';
 import { PerfumeCard } from './components/PerfumeCard';
 import { AISommelier } from './components/AISommelier';
+import { Testimonials } from './components/Testimonials';
 import { MOCK_PERFUMES } from './constants';
 import { Language, TRANSLATIONS } from './types';
 import { Moon, Sun, Globe } from 'lucide-react';
@@ -49,7 +51,10 @@ const App: React.FC = () => {
         <div className="container mx-auto px-6 flex items-center justify-between">
           <Logo className="h-10 md:h-12" />
           
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-6">
+            <a href="#reviews" className="hidden md:block text-sm font-bold text-gray-800 dark:text-gray-200 hover:text-gold-500 transition-colors uppercase tracking-wider">
+              {t.navReviews}
+            </a>
             <button
               onClick={toggleLanguage}
               className="flex items-center gap-2 text-sm font-medium text-gray-800 dark:text-gray-200 hover:text-gold-500 transition-colors"
@@ -70,10 +75,10 @@ const App: React.FC = () => {
 
       {/* Hero Section */}
       <header className="relative h-screen flex items-center justify-center overflow-hidden">
-        {/* Background Image with Overlay */}
+        {/* Background Image with Overlay - Using a highly reliable luxury background */}
         <div className="absolute inset-0 z-0">
           <img
-            src="https://images.unsplash.com/photo-1512163143273-bde0e3cc540f?q=80&w=2000&auto=format&fit=crop"
+            src="https://images.unsplash.com/photo-1615634260167-c8cdede054de?q=80&w=2000&auto=format&fit=crop"
             alt="Luxury Perfume"
             className="w-full h-full object-cover"
           />
@@ -96,10 +101,10 @@ const App: React.FC = () => {
               {t.exploreBtn}
             </a>
             <a
-              href="#ai-concierge"
+              href="#reviews"
               className="px-8 py-3 border border-white text-white font-medium uppercase tracking-widest hover:bg-white hover:text-black transition-all duration-300 w-full md:w-auto text-center"
             >
-              {t.aiConciergeBtn}
+              {t.navReviews}
             </a>
           </div>
         </div>
@@ -121,6 +126,13 @@ const App: React.FC = () => {
               <PerfumeCard key={perfume.id} perfume={perfume} language={language} />
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Testimonials Section */}
+      <section id="reviews" className="py-20 px-6 bg-gray-100 dark:bg-deep-800/50 transition-colors duration-300">
+        <div className="container mx-auto">
+          <Testimonials language={language} />
         </div>
       </section>
 
@@ -146,7 +158,7 @@ const App: React.FC = () => {
           <div className="flex justify-center gap-8 mb-8 text-sm text-gray-600 dark:text-gray-400">
              <a href="#" className="hover:text-gold-500 transition-colors">Instagram</a>
              <a href="#" className="hover:text-gold-500 transition-colors">Twitter</a>
-             <a href="#" className="hover:text-gold-500 transition-colors">Facebook</a>
+             <a href="https://www.facebook.com/ScentToU" target="_blank" rel="noopener noreferrer" className="hover:text-gold-500 transition-colors">Facebook</a>
           </div>
           <p className="text-gray-500 dark:text-gray-500 text-sm">
             &copy; {new Date().getFullYear()} {t.footerRights}
