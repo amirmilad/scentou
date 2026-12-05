@@ -4,6 +4,7 @@ import { Logo } from './components/Logo';
 import { PerfumeCard } from './components/PerfumeCard';
 import { AISommelier } from './components/AISommelier';
 import { Testimonials } from './components/Testimonials';
+import { WishOrderForm } from './components/WishOrderForm';
 import { MOCK_PERFUMES } from './constants';
 import { Language, TRANSLATIONS } from './types';
 import { Moon, Sun, Globe } from 'lucide-react';
@@ -52,7 +53,10 @@ const App: React.FC = () => {
           <Logo className="h-10 md:h-12" />
           
           <div className="flex items-center gap-6">
-            <a href="#reviews" className="hidden md:block text-sm font-bold text-gray-800 dark:text-gray-200 hover:text-gold-500 transition-colors uppercase tracking-wider">
+            <a href="#wish-order" className="hidden md:block text-sm font-bold text-gray-800 dark:text-gray-200 hover:text-gold-500 transition-colors uppercase tracking-wider whitespace-nowrap shrink-0">
+              {t.navWishOrder}
+            </a>
+            <a href="#reviews" className="hidden md:block text-sm font-bold text-gray-800 dark:text-gray-200 hover:text-gold-500 transition-colors uppercase tracking-wider whitespace-nowrap shrink-0">
               {t.navReviews}
             </a>
             <button
@@ -126,6 +130,13 @@ const App: React.FC = () => {
               <PerfumeCard key={perfume.id} perfume={perfume} language={language} />
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Wish Order Section */}
+      <section id="wish-order" className="py-20 px-6 bg-white dark:bg-deep-900 border-t border-gray-200 dark:border-gray-800 transition-colors duration-300">
+        <div className="container mx-auto">
+          <WishOrderForm language={language} />
         </div>
       </section>
 

@@ -41,6 +41,15 @@ export interface Translation {
   reviewsTitle: string;
   reviewsSubtitle: string;
   joinCommunityBtn: string;
+  navWishOrder: string;
+  wishFormLabel: string;
+  wishFormLabelNote: string;
+  wishFormPlaceholder: string;
+  wishFormSubmit: string;
+  wishFormSending: string;
+  wishFormSuccess: string;
+  wishFormError: string;
+  wishFormValidation: string;
 }
 
 export const TRANSLATIONS: Record<Language, Translation> = {
@@ -63,7 +72,16 @@ export const TRANSLATIONS: Record<Language, Translation> = {
     navReviews: "Customer Reviews",
     reviewsTitle: "Voices of Luxury",
     reviewsSubtitle: "Join our exclusive community of fragrance enthusiasts.",
-    joinCommunityBtn: "See More Reviews on Facebook"
+    joinCommunityBtn: "See More Reviews on Facebook",
+    navWishOrder: "Custom Request",
+    wishFormLabel: "Order Now What You Wish For",
+    wishFormLabelNote: "Don't forget to write your full details so we can contact you",
+    wishFormPlaceholder: "Write the fragrance you wish for along with your full contact details (name, phone, address)...",
+    wishFormSubmit: "Send Request",
+    wishFormSending: "Sending...",
+    wishFormSuccess: "Your request has been sent successfully. Our concierge team will review it shortly.",
+    wishFormError: "Unable to send your request right now. Please try again.",
+    wishFormValidation: "Please write your request before sending."
   },
   ar: {
     heroTitle: "جوهر الأناقة",
@@ -84,6 +102,15 @@ export const TRANSLATIONS: Record<Language, Translation> = {
     navReviews: "آراء العملاء",
     reviewsTitle: "أصوات عملائنا",
     reviewsSubtitle: "انضم إلى مجتمعنا الحصري لعشاق العطور الفاخرة.",
-    joinCommunityBtn: "شاهد المزيد من الآراء على فيسبوك"
+    joinCommunityBtn: "شاهد المزيد من الآراء على فيسبوك",
+    navWishOrder: "اطلب ما تتمناه",
+    wishFormLabel: "اطلب الآن ما تتمناه",
+    wishFormLabelNote: "متنساش تكتب بياناتك كاملة عشان نعرف نتواصل معاك",
+    wishFormPlaceholder: "اكتب اسم العطر المطلوب وبياناتك كاملة (الاسم، رقم الهاتف، العنوان)...",
+    wishFormSubmit: "إرسال الطلب",
+    wishFormSending: "جاري الإرسال...",
+    wishFormSuccess: "تم إرسال طلبك بنجاح، وسنعمل على توفير ما تتمناه.",
+    wishFormError: "تعذر إرسال الطلب حالياً. يرجى المحاولة مرة أخرى.",
+    wishFormValidation: "يرجى كتابة طلبك قبل الإرسال."
   }
 };
