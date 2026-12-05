@@ -14,10 +14,47 @@ const App: React.FC = () => {
   const [language, setLanguage] = useState<Language>('en');
   const [scrolled, setScrolled] = useState(false);
 
-  // Handle HTML dir attribute for RTL
+  // Handle HTML dir attribute, bilingual SEO title/description, and canonical URL
   useEffect(() => {
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
     document.documentElement.lang = language;
+
+    const seoTitle =
+      language === 'ar'
+        ? 'ScenToU – عطور عالمية فاخرة واطلب ما تتمناه'
+        : 'ScenToU – Luxury Perfumes & Bespoke Scent Discovery';
+    const seoDescription =
+      language === 'ar'
+        ? 'اكتشف أرقى العطور العالمية الفاخرة على ScenToU، اطلب أي عطر تتمناه الآن، واستشر الخبير الذكي لاختيار عطرك المثالي.'
+        : 'Discover curated global luxury perfumes, request any fragrance you wish for, and consult our AI Sommelier at ScenToU today.';
+
+    document.title = seoTitle;
+
+    const descMeta = document.querySelector('meta[name="description"]');
+    if (descMeta) descMeta.setAttribute('content', seoDescription);
+
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', seoTitle);
+
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute('content', seoDescription);
+
+    const canonicalUrl = window.location.origin + window.location.pathname;
+    let canonicalLink = document.querySelector('link[rel="canonical"]');
+    if (!canonicalLink) {
+      canonicalLink = document.createElement('link');
+      canonicalLink.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalLink);
+    }
+    canonicalLink.setAttribute('href', canonicalUrl);
+
+    let ogUrl = document.querySelector('meta[property="og:url"]');
+    if (!ogUrl) {
+      ogUrl = document.createElement('meta');
+      ogUrl.setAttribute('property', 'og:url');
+      document.head.appendChild(ogUrl);
+    }
+    ogUrl.setAttribute('content', canonicalUrl);
   }, [language]);
 
   // Handle Dark Mode
@@ -114,6 +151,14 @@ const App: React.FC = () => {
         </div>
       </header>
 
+      <main className="flex-1">
+      {/* Wish Order Section */}
+      <section id="wish-order" className="py-20 px-6 bg-white dark:bg-deep-900 border-b border-gray-200 dark:border-gray-800 transition-colors duration-300">
+        <div className="container mx-auto">
+          <WishOrderForm language={language} />
+        </div>
+      </section>
+
       {/* Featured Collection */}
       <section id="collection" className="py-20 px-6 bg-gray-50 dark:bg-deep-900 transition-colors duration-300">
         <div className="container mx-auto">
@@ -130,13 +175,6 @@ const App: React.FC = () => {
               <PerfumeCard key={perfume.id} perfume={perfume} language={language} />
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* Wish Order Section */}
-      <section id="wish-order" className="py-20 px-6 bg-white dark:bg-deep-900 border-t border-gray-200 dark:border-gray-800 transition-colors duration-300">
-        <div className="container mx-auto">
-          <WishOrderForm language={language} />
         </div>
       </section>
 
@@ -159,6 +197,7 @@ const App: React.FC = () => {
              <div className="absolute right-0 bottom-0 w-96 h-96 bg-purple-300 rounded-full blur-3xl mix-blend-multiply filter opacity-20"></div>
         </div>
       </section>
+      </main>
 
       {/* Footer */}
       <footer className="bg-gray-100 dark:bg-deep-800 pt-16 pb-8 border-t border-gray-200 dark:border-gray-700">

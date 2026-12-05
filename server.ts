@@ -112,6 +112,23 @@ async function startServer() {
   app.disable('x-powered-by');
   app.use(express.json({ limit: '16kb' }));
 
+  app.get('/sitemap.xml', (req: Request, res: Response) => {
+    const baseUrl =
+      process.env.APP_URL?.replace(/\/$/, '') ||
+      `${req.protocol}://${req.get('host') || `localhost:${PORT}`}`;
+    const lastMod = new Date().toISOString().split('T')[0];
+
+    res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>${baseUrl}/</loc>
+    <lastmod>${lastMod}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>`);
+  });
+
   app.post('/api/wish-order', async (req: Request, res: Response) => {
     const clientIp = req.ip || 'unknown';
     if (isRateLimited(clientIp)) {
