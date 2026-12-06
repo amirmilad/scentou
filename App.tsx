@@ -13,6 +13,7 @@ const App: React.FC = () => {
   const [darkMode, setDarkMode] = useState(true);
   const [language, setLanguage] = useState<Language>('en');
   const [scrolled, setScrolled] = useState(false);
+  const [selectedCategory, setSelectedCategory] = useState<'All' | 'Men' | 'Women' | 'Unisex'>('All');
 
   // Handle HTML dir attribute, bilingual SEO title/description, and canonical URL
   useEffect(() => {
@@ -162,7 +163,7 @@ const App: React.FC = () => {
       {/* Featured Collection */}
       <section id="collection" className="py-20 px-6 bg-gray-50 dark:bg-deep-900 transition-colors duration-300">
         <div className="container mx-auto">
-          <div className="text-center mb-16">
+          <div className="text-center mb-12">
             <span className="text-gold-500 uppercase tracking-[0.2em] text-sm font-bold block mb-2">ScenToU Exclusive</span>
             <h2 className="font-serif text-4xl font-bold text-gray-900 dark:text-white">
               {t.featuredTitle}
@@ -170,8 +171,40 @@ const App: React.FC = () => {
             <div className="w-24 h-1 bg-gold-500 mx-auto mt-6" />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {MOCK_PERFUMES.map((perfume) => (
+          {/* Category Filter Tabs */}
+          <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
+            {(['All', 'Unisex', 'Women', 'Men'] as const).map((category) => {
+              const label =
+                category === 'All'
+                  ? t.categoryAll
+                  : category === 'Men'
+                  ? t.categoryMen
+                  : category === 'Women'
+                  ? t.categoryWomen
+                  : t.categoryUnisex;
+              const isActive = selectedCategory === category;
+
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => setSelectedCategory(category)}
+                  className={`px-5 py-2 text-xs sm:text-sm font-bold uppercase tracking-wider whitespace-nowrap shrink-0 transition-colors duration-200 border ${
+                    isActive
+                      ? 'bg-gold-500 text-deep-900 border-gold-500'
+                      : 'bg-transparent text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-700 hover:border-gold-500 hover:text-gold-700 dark:hover:text-gold-300'
+                  }`}
+                >
+                  {label}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {MOCK_PERFUMES.filter(
+              (perfume) => selectedCategory === 'All' || perfume.category === selectedCategory
+            ).map((perfume) => (
               <PerfumeCard key={perfume.id} perfume={perfume} language={language} />
             ))}
           </div>

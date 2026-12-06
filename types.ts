@@ -6,7 +6,6 @@ export interface Perfume {
   name: string;
   brand: string;
   price: number;
-  image: string;
   notes: string[];
   descriptionEn: string;
   descriptionAr: string;
@@ -50,6 +49,10 @@ export interface Translation {
   wishFormSuccess: string;
   wishFormError: string;
   wishFormValidation: string;
+  categoryAll: string;
+  categoryMen: string;
+  categoryWomen: string;
+  categoryUnisex: string;
 }
 
 export const TRANSLATIONS: Record<Language, Translation> = {
@@ -81,7 +84,11 @@ export const TRANSLATIONS: Record<Language, Translation> = {
     wishFormSending: "Sending...",
     wishFormSuccess: "Your request has been sent successfully. Our concierge team will review it shortly.",
     wishFormError: "Unable to send your request right now. Please try again.",
-    wishFormValidation: "Please write your request before sending."
+    wishFormValidation: "Please write your request before sending.",
+    categoryAll: "All",
+    categoryMen: "Men",
+    categoryWomen: "Women",
+    categoryUnisex: "Unisex"
   },
   ar: {
     heroTitle: "جوهر الأناقة",
@@ -111,6 +118,10 @@ export const TRANSLATIONS: Record<Language, Translation> = {
     wishFormSending: "جاري الإرسال...",
     wishFormSuccess: "تم إرسال طلبك بنجاح، وسنعمل على توفير ما تتمناه.",
     wishFormError: "تعذر إرسال الطلب حالياً. يرجى المحاولة مرة أخرى.",
-    wishFormValidation: "يرجى كتابة طلبك قبل الإرسال."
+    wishFormValidation: "يرجى كتابة طلبك قبل الإرسال.",
+    categoryAll: "الكل",
+    categoryMen: "رجالي",
+    categoryWomen: "نسائي",
+    categoryUnisex: "للجنسين"
   }
 };
